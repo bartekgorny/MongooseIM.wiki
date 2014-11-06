@@ -9,11 +9,11 @@ To check the current limit execute: `ulimit -n`.
 To list all lmits execute `ulimit -a`.
 
 
-In the example below we set limits for an ejabberd user. To increase the limit the following entries should be added in `/etc/security/limits.conf`:
+In the example below we set limits for an mongooseim user. To increase the limit the following entries should be added in `/etc/security/limits.conf`:
 
-> ejabberd   soft   nofile   1000000
+> mongooseim   soft   nofile   1000000
 
-> ejabberd   hard   nofile   1000000
+> mongooseim   hard   nofile   1000000
 
 If you are using **Ubuntu** all `/etc/pam.d/common-session*` files should include
 `session required pam_limits.so`.
