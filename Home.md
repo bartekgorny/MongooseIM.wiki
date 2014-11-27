@@ -15,6 +15,7 @@ Have a look around. We're currently working intensively on improving MongooseIM 
     * [[Everything about LDAP]]
     * [[Listener modules]]
     * [Extension modules](wiki/Modules)
+    * [[HTTP authentication module]]
 
 - [[Security]]
 
