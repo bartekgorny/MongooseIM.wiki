@@ -82,6 +82,7 @@ Just start MongooseIM using `mongooseim start` or `mongooseim live`
 
 ### New node
 
+#### MongooseIM 1.5.0 and newer
 Since MongooseIM 1.5.0 adding new node to a cluster is as simple as executing following command:
 
 ```bash
@@ -93,13 +94,41 @@ The successful output from above command starts with `Node added to cluster`.
 
 Now MongooseIM can be started using `mongooseim start/live` command.
 
+#### MongooseIM before 1.5.0
+
+Start an Erlang shell with `mongooseim console_clean`, and enter:
+
+```erlang
+    mnesia:start().
+    OtherNode = 'mongooseim@node1'.
+    {ok, [OtherNode]} = mnesia:change_config(extra_db_nodes, [OtherNode]),
+    mnesia:change_table_copy_type(schema, node(), disc_copies).
+    [mnesia:add_table_copy(Tab, node(), ram_copies) ||
+        Tab <- [acl,config,iq_response,local_config,node,route,s2s,
+                      session,sm_session,sql_pool]].
+
+```
+
+Exit shell and start MongooseIM using `mongooseim start/live`
+
 ### Remove node
 
-To remove a node, connect to a different one and execute following command
+#### MongooseIM 1.5.0 and newer
+
+To remove a node, connect to a different one and execute enter:
 
     mongooseimctl remove_from_cluster RemovedNodeName
 
 Where `RemovedNodeName` is for example `mongooseim@node2`
+
+#### MongooseIM before 1.5.0
+
+To remove a node, connect to a different one and use `mongooseim debug` and execute following commands:
+
+```erlang
+DeadNode = 'mongooseim@node2'.
+mnesia:del_table_copy(schema, DeadNode).
+```
 
 ### Cluster status
 
