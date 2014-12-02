@@ -82,32 +82,41 @@ Just start MongooseIM using `mongooseim start` or `mongooseim live`
 
 ### New node
 
-Start an Erlang shell with `mongooseim console_clean`, and enter:
+Since MongooseIM 1.5.0 adding new node to a cluster is as simple as executing following command:
 
-    mnesia:start().
-    OtherNode = 'mongooseim@node1'.
-    {ok, [OtherNode]} = mnesia:change_config(extra_db_nodes, [OtherNode]),
-    mnesia:change_table_copy_type(schema, node(), disc_copies).
-    [mnesia:add_table_copy(Tab, node(), ram_copies) ||
-        Tab <- [acl,config,iq_response,local_config,node,route,s2s,
-                      session,sm_session,sql_pool]].
+```bash
+mongooseimctl add_to_cluster NodeName
+```
 
-Exit shell and start MongooseIM using `mongooseim start/live`
+`NodeName` is the name of running node set in `vm.args` file, for example `mongooseim@localhost`.
+The successful output from above command starts with `Node added to cluster`. 
+
+Now MongooseIM can be started using `mongooseim start/live` command.
 
 ### Remove node
 
-To remove a node, connect to a different one and use `mongooseim debug`
+To remove a node, connect to a different one and execute following command
 
-    DeadNode = 'mongooseim@node2'.
-    mnesia:del_table_copy(schema, DeadNode).
+    mongooseimctl remove_from_cluster RemovedNodeName
 
+Where `RemovedNodeName` is for example `mongooseim@node2`
 
-### Verification
+### Cluster status
 
-`mongooseimctl mnesia info` should print
+To see if newly added node is properly clustered or to see how the cluster looks like following commands can be useful. (on any running node in the cluster)
+
+```bash
+mongooseimctl mnesia info | grep "running db nodes"
+```
+
+This command shows all running nodes. Health cluster should contain all nodes here. For example:
 
     running db nodes   = [mongooseim@node1, mongooseim@node2]
 
-### Notes
+To see stopped or misbehaving nodes following command can be useful:
 
-Mnesia table list (passed to add_table_copy) depends on the configuration - especially on the modules used.
+```bash
+mongooseimctl mnesia info | grep "stopped db nodes"
+```
+
+This command shows which nodes are considered as stopped. They not necessarily have to be down but there might be a communication problem with these nodes.
