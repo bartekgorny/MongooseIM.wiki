@@ -39,72 +39,19 @@ Provides offline storage compliant with [XEP-0160 (Best Practices for Handling O
 ### [[mod_privacy]]
 This module implements [XEP-0016 (Privacy Lists)](http://xmpp.org/extensions/xep-0016.html).
 
-### mod_private
+### [[mod_private]]
+Implements [XEP-0049 (Private XML Storage)](http://xmpp.org/extensions/xep-0049.html)
 
-Implements [XEP-0049 (Private XML Storage)](http://xmpp.org/extensions/xep-0049.html), allowing users to store custom XML data in server database. Used e.g. for storing roster groups separator.
+### [[mod_register]]
+Implements [XEP-0077 (In-Band Registration)](http://xmpp.org/extensions/xep-0077.html).
 
-* **iqdisc**
-* **backend** (atom, default: `mnesia`) - Storage backend. Currently `mnesia`, `odbc` and `mysql` ate supported . `mysql` uses MySQL-specific queries so in some cases it is more efficient than generic `odbc`.
+### [[mod_roster_odbc]]
+Roster support, specified in [RFC 6121](http://xmpp.org/rfcs/rfc6121.html). Includes support for [XEP-0237 (Roster Versioning)](http://xmpp.org/extensions/xep-0237.html).
 
-### mod_register
-
-Implements [XEP-0077 (In-Band Registration)](http://xmpp.org/extensions/xep-0077.html), allowing users to register on their own.
-
-**Options:**
-
-* **iqdisc**
-* **access** (atom, default: `all`) - Defines which ACL should be used for checking if a chosen username is allowed for registration.
-* **welcome_message** (`{Subject :: string(), Body :: string()}`, default: `{"", ""}`) - Body and subject of `<message>` stanza sent to new users.
-* **registration_watchers** (list of binaries, default: `[]`) - List of JIDs, which should receive `<message>` notification about every successful registration.
-* **access_from** (atom, default: `none`) - Allow registrations from existing C2S connections or S2S, that match specified ACL. **Use with caution!**
-* **password_strength** (non-negative integer, default: 0) - Specify minimal entropy of allowed password. Entropy is measured with `ejabberd_auth:entropy/1`. Recommended minimum is 32.
-* **ip_access** (list of `{deny|allow, StringIP|StringSubnet, default: `[]`) - Access list for specified IPs or networks. Default value allows registration from every IP.
-  * **Example 1**: `{allow, "127.0.0.1"}` - Allows registrations from localhost.
-  * **Example 2**: `{deny, "10.20.0.0/16"}` - Denies registration from network 10.20.0.0 with mask 255.255.0.0.
-
-### mod_roster(_odbc)
-
-Roster support, specified in [RFC 6121](http://xmpp.org/rfcs/rfc6121.html). Includes support for [XEP-0237 (Roster Versioning)](http://xmpp.org/extensions/xep-0237.html). It can sometimes become quite a heavyweight feature, so there is an option to disable it. This module comes in two flavours: Mnesia and ODBC. It is not yet possible to switch backends by using the `backend` option, like in case of some other modules. Backend is changed by enabling either `mod_roster` (i.e. Mnesia) or `mod_roster_odbc`.
-
-**Options:**
-
-* **iqdisc**
-* **versioning** (boolean, default: `false`) - Turn on/off support for Roster Versioning.
-* **store_current_id** (boolean, default: `false`) - Stores last roster hash in DB (used in Roster Versioning). Improves performance but should be disabled, when shared rosters are used.
-
-### mod_shared_roster_ldap
-
-This module, when enabled, will inject roster entries fetched from LDAP. It might get quite complicated to configure it properly, so fasten your seatbelts and prepare for a ride. :)
-
-When default value for an option is defined with "top-level/XXX", it means that default value is equal to top-level parameter in `ejabberd.cfg` of the same name. If such is not defined, XXX becomes the default value.
-
-**Options (attributes):**
-
-* **ldap_groupattr** (string, default: `"cn"`) - Attribute providing a group name.
-* **ldap_groupdesc** (string, default: value of `ldap_groupattr`) - Attribute providing a group description.
-* **ldap_userdesc** (string, default: `"cn"`) - Attribute providing a human-readable user name.
-* **ldap_useruid** (string, default: `"cn"`) - Attribute providing a username.
-* **ldap_memberattr** (string, default: `"memberUid"`) - Attribute holding group members' IDs.
-* **ldap_memberattr_format** (string, default: `"%u"`) - Simple LDAP expression for extracting a user ID.
-* **ldap_memberattr_format_re** (string, default: `""`) - Allows extracting the user ID with a regular expression.
-
-**Options (parameters):**
-
-* **ldap_auth_check** (boolean, default: `true`) - Enables checking if a shared roster entry actually exists in the XMPP database.
-* **ldap_user_cache_validity** (integer, default: top-level/300) - Specifies in seconds how long are the roster entries kept in the cache. 
-* **ldap_group_cache_validity** (integer, default: top-level/300) - Specifies in seconds how long is the user's membership in a group kept in cache .
-* **ldap_user_cache_size** (integer, default: top-level/1000) - Specifies how many shared roster items are kept in cache.
-* **ldap_group_cache_size** (integer, default: top-level/1000) - Specifies how many roster group entries are kept in cache.
-
-**Options (LDAP filters):**
-
-* **ldap_rfilter** (string, default: top-level/`""`) - Used to find names of all shared roster groups.
-* **ldap_gfilter** (string, default: top-level/`""`) - Used for retrieving the human-readable name and the members of a group.
-* **ldap_ufilter** (string, default: top-level/`""`) - Used for retrieving the human-readable name of the roster entries.
-* **ldap_filter** (string, default: top-level/`""`) - Filter AND-ed with previous filters.
+### [[mod_shared_roster_ldap]]
+This module, when enabled, will inject roster entries fetched from LDAP. 
 
 ### mod_sic
-
 Implements [XEP-0279 (Server IP Check)](http://xmpp.org/extensions/xep-0279.html). It allows clients to ask the server, what is the client IP and port from the server's perspective.
 
 **Options:**
