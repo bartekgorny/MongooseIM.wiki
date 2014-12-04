@@ -45,7 +45,7 @@ Implements [XEP-0049 (Private XML Storage)](http://xmpp.org/extensions/xep-0049.
 ### [[mod_register]]
 Implements [XEP-0077 (In-Band Registration)](http://xmpp.org/extensions/xep-0077.html).
 
-### [[mod_roster_odbc]]
+### [[mod_roster and mod_roster_odbc]]
 Roster support, specified in [RFC 6121](http://xmpp.org/rfcs/rfc6121.html). Includes support for [XEP-0237 (Roster Versioning)](http://xmpp.org/extensions/xep-0237.html).
 
 ### [[mod_shared_roster_ldap]]
