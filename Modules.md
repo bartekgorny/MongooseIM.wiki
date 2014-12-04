@@ -1,7 +1,7 @@
 MongooseIM provides a wide range of pluggable modules, that implement various XEPs (like `mod_muc`) and custom functionalities (e.g. `mod_metrics`).
 
 ## Module list
-Some of the modules feature `iqdisc` parameter. It defines the method of handling incoming IQ stanzas. Please refer to [[IQ handlers]] for more information. Valid values: `no_queue`, `one_queue`, `{queues, N}`, `parallel`. Default: `one_queue`.
+Some of the modules feature an `iqdisc` parameter. It defines the method of handling incoming IQ stanzas. Please refer to [[IQ handlers]] for more information. Valid values: `no_queue`, `one_queue`, `{queues, N}`, `parallel`. Default: `one_queue`.
 
 ### [[mod_admin_extra]]
 Significantly extends `mongooseimctl` script capabilities. 
@@ -58,11 +58,8 @@ Implements [XEP-0279 (Server IP Check)](http://xmpp.org/extensions/xep-0279.html
 Enables [XEP-0198 (Stream Management)](http://xmpp.org/extensions/xep-0198.html) functionality. 
 
 ### [[mod_vcard]]
-
 Provides support for VCards, as specified in [XEP-0054 (vcard-temp)](http://xmpp.org/extensions/xep-0054.html) and [XEP-0055 (Jabber Search)](http://xmpp.org/extensions/xep-0055.html).
 
-### mod_websockets
+### [[mod_websockets]]
+Allows users to connect to MongooseIM using Websockets.
 
-If you'd like to use the Websocket connections, it is required to enable it both in [`listen` section of `ejabberd.cfg`](Listener-modules) and as a module. Websockets are enabled by default.
-
-**No options for this module**
