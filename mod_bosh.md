@@ -25,6 +25,6 @@ In the listener section:
   ]}
 ```
 
-In the module section:  
-`  {mod_bosh, []} `
+In the module section:
+```  {mod_bosh, []} ```
 
