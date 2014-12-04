@@ -20,6 +20,8 @@ none
 ```
 
 
+***
+
 ### XEP Support
 
 What follows is a short description of which parts of the XEP-0079 specification
