@@ -1,5 +1,5 @@
 ### Module Description
-This module implements [XEP-0016 (Privacy Lists)]. This extension allows user to e.g. block other users or hide their presence.
+This module implements [XEP-0016 (Privacy Lists)](http://xmpp.org/extensions/xep-0016.html). This extension allows user to e.g. block other users or hide their presence.
 
 ### Options
 * **iqdisc**
