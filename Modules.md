@@ -9,122 +9,23 @@ Significantly extends `mongooseimctl` script capabilities.
 ### [[mod_adhoc]]
 Implements [XEP-0050 (Ad-Hoc Commands)](http://xmpp.org/extensions/xep-0050.html). 
 
-### mod_bosh
+### [[mod_bosh]]
+Allows users to connect to MongooseIM using BOSH (Bidirectional-streams Over Synchronous HTTP)
 
-If you want to use BOSH, it is required to enable it both in [`listen` section of `ejabberd.cfg`](wiki/Listener-modules) and as a module.
+### [[mod_carboncopy]]
+Implements [XEP-0280 (Message Carbons)](http://xmpp.org/extensions/xep-0280.html).
 
-**Options:**
+### [[mod_disco]]
+Implements [XEP-0030 (Service Discovery)](http://xmpp.org/extensions/xep-0030.html).
 
-* **inactivity** (positive integer or `infinity`, default: 30) - Maxmimum allowed inactivity time for a BOSH connection. Please note that a long-polling request is not considered to be an inactivity.
-* **max_wait** (positive integer or `infinity`, default: `infinity`) - This is the longest time (in seconds) that the connection manager will wait before responding to any request during the session.
-* **server_acks** (boolean, default: `false`) - Enables/disables [acks](http://xmpp.org/extensions/xep-0124.html#ack-request) sent by server.
-* **backend** (atom, default: `mnesia`) - Backend used for storing BOSH session data. `mnesia` is the only supported value.
-* **maxpause** (positive integer, default: 120) - Maximum allowed pause in seconds (e.g. to switch between pages and then resume connection) to request by client-side.
+### [[mod_last and mod_last_odbc]]
+Implements [XEP-0012 (Last Activity)](http://xmpp.org/extensions/xep-0012.html). 
 
-### mod_carboncopy
-See the [[mod_carboncopy module documentation]].
+### [[mod_mam]]
+Implements revision 0.2 of [XEP-0313 (Message Archive Management)](http://xmpp.org/extensions/attic/xep-0313-0.2.html). 
 
-
-### mod_disco
-
-Implements [XEP-0030 (Service Discovery)](http://xmpp.org/extensions/xep-0030.html). The module itself only provides the essential disco interface, the actual capabilities announced by Service Discovery are gathered via executing a fold-type hook.
-
-**Options:**
-
-* **iqdisc**
-* **extra_domains** (list of binaries, default: `[]`) - Adds domains that are not registered with other means to a local item announcement
-* **server_info** (list of tuples `{[Module] | all, Name, [URL]}`, default: `[]`) - Adds extra disco information to chosen or all modules. Example: `{server_info, [{all, "abuse-address", ["admin@example.com"]}, {[mod_muc, mod_disco], "friendly-spirits", ["spirit1@localhost", "spirit2@localhost"]}]}`
-
-### mod_last(_odbc)
-
-Implements [XEP-0012 (Last Activity)](http://xmpp.org/extensions/xep-0012.html). Use with caution, as it was observed that a user disconnect spike might result in overloading the database with "last activity" writes.
-
-**Options:**
-
-* **iqdisc**
-
-### mod_mam
-
-Implements [XEP-0313 (Message Archive Management)](http://xmpp.org/extensions/xep-0313.html). It is a highly customizable module, that requires some skill and knowledge to operate properly and efficiently.
-
-**Options:**
-
-* **mod_mam_odbc_prefs, mod_mam_mnesia_prefs, mod_mam_dirty_prefs**
-
-Consider the process as a kind of recipe. For each step you can enable none ("optional"), one ("single") or more ("multi") modules, according to instructions. Provided there are any, please use the options described in a specific step. All config parameters are boolean, so you can enable them by adding an atom to the configuration list, e.g. `{mod_mam_odbc_arch, [pm, no_writer]}`
-
-#### Step 1 (multi)
-
-* **mod_mam** + **mod_mam_odbc_arch** - Enables support for client-to-client archive.
-* **mod_mam_muc** + **mod_mam_muc_odbc_arch** - Enables support for groupchats archive.
-
-If you haven't chosen any of the above, skip the next part.
-
-**Options:**
-
-* **mod_mam_odbc_arch**
-  * `pm` (mandatory when `mod_mam` enabled) - Enable archiving user-to-user messages
-  * `muc` (optional) - Enable group chat archive, mutually exclusive with `mod_mam_muc_odbc_arch`. **Not recommended**, `mod_mam_muc_odbc_arch` is more efficient.
-
-* **mod_mam_odbc_arch**, **mod_mam_muc_odbc_arch**
-  * `no_writer` - Disables default synchronous, slow writer and uses async one (step 5 & 6) instead.
-
-#### Step 2 (mandatory)
-
-* **mod_mam_odbc_user** - Maps archive ID to integer.
-
-**Options**
-
-* `pm` - Mandatory when `mod_mam` enabled.
-* `muc` - Mandatory when `mod_mam_muc` enabled.
-
-#### Step 3 (optional, recommended)
-
-* **mod_mam_cache_user** - Enables Archive ID -> integer mappings cache.
-
-**Options**
-
-* `pm` - Optional, enables cache for user-to-user messaging, works only with `mod_mam` enabled.
-* `muc` - Optional, enables cache for group chat messaging, works only with `mod_mam_muc` enabled.
-
-#### Step 4 (single, optional)
-
-Skipping this step will make mod_mam archive all the messages and users will not be able to set their archiving preferences. It will also increase performance.
-
-* **mod_mam_odbc_prefs** - User archiving preferences saved in ODBC. Slow and not recommended, but might be used to simplify things and keep everything in ODBC.
-* **mod_mam_mnesia_prefs** - User archiving preferences saved in Mnesia. Recommended in most deployments, could be overloaded with lots of users updating their preferences at once.
-* **mod_mam_mnesia_dirty_prefs** - User archiving preferences saved in Mnesia and accessed without transactions. There's a small risk of inconsistent (in a rather harmless way) state of preferences table. Provides best performance.
-
-**Options:** (common for all three modules)
-
-* `pm` - Optional, enables MAM preferences for user-to-user messaging, works only with `mod_mam` enabled.
-* `muc` - Optional, enables MAM preferences for group chat messaging, works only with `mod_mam_muc` enabled.
-
-#### Step 5 (single, optional, recommended, requires `mod_mam` module enabled and `no_writer` option set in `mod_mam_odbc_arch`)
-
-Enabling asynchronous writers will make debugging more difficult.
-
-* **mod_mam_odbc_async_writer** - Asynchronous writer, will insert batches of messages.
-* **mod_mam_odbc_async_pool_writer** - Asychronous writer, will insert batches of messages, grouped by archive ID.
-
-**Options:** (common for both modules)
-* `pm` - Optional, enables the chosen writer for user-to-user messaging, works only with `mod_mam` enabled.
-* `muc` - Optional, enables the chosen writer for group chat messaging, use only when `mod_mam_odbc_arch` has `muc` enabled. **Not recommended**.
-
-#### Step 6 (single, optional, recommended, requires `mod_mam_muc` module enabled and `no_writer` option set in `mod_mam_muc_odbc_arch`)
-
-Enabling asynchronous writers will make debugging more difficult.
-
-* **mod_mam_muc_odbc_async_writer** - Asynchronous writer, will insert batches of messages.
-* **mod_mam_muc_odbc_async_pool_writer** - Asychronous writer, will insert batches of messages, grouped by archive ID.
-
-### mod_metrics
-
-Adding this module will enable gathering various XMPP-related statistics. The complete list can be fetched with HTTP GET request to metrics URL (see [`listen` section of `ejabberd.cfg`](wiki/Listener-modules)). They are also listed in `[MongooseIM root]/apps/ejabberd/src/mod_metrics.erl`, line 50.
-
-Please also check [metrics wiki page](REST-interface-to-folsom-metrics) for more information.
-
-**No options for this module**
+### [[mod_metrics]]
+Enables the gathering various XMPP-related statistics.
 
 ### mod_muc
 
@@ -325,13 +226,5 @@ Provides support for VCards, as specified in [XEP-0054 (vcard-temp)](http://xmpp
 ### mod_websockets
 
 If you'd like to use the Websocket connections, it is required to enable it both in [`listen` section of `ejabberd.cfg`](Listener-modules) and as a module. Websockets are enabled by default.
-
-**No options for this module**
-
-### mod_carboncopy
-
-Provides support for [XEP-0280 (Message Carbons)](http://xmpp.org/extensions/xep-0280.html). A very useful and widely used module in many famous chat services like facebook, yahoo messenger, skype etc. Helps a carbon enabled client to receive all normal chat messages and stay in sync with messages sent/received from/to other devices to help user switch devices without any confusions.
-
-More information can be found [here](https://github.com/esl/MongooseIM/wiki/mod_carboncopy).
 
 **No options for this module**
