@@ -1,6 +1,7 @@
+### Module Description
 This module significantly extends `mongooseimctl` script capabilities. New functionalities appear as additional commands. For detailed description, just run `mongooseimctl` script with no parameters.
-**Options:**
 
+### Options
 * **submods** - List of function groups added by `mod_admin_extra`. Allowed elements:
   * `node` - Adds: load_config, get_cookie, remove_node
   * `accounts` - Adds: change_password, check_password_hash, delete_old_users, delete_old_users_vhost, ban_account, num_active_users, check_account, check_password
@@ -12,4 +13,5 @@ This module significantly extends `mongooseimctl` script capabilities. New funct
   * `stanza` - Adds: send_message_chat, send_message_headline, send_stanza_c2s
   * `stats` - Adds: stats, stats_host
 
-**Example:** `{mod_admin_extra, [{submods, [node, accounts, sessions]}]}`
+### Example configuration
+` {mod_admin_extra, [{submods, [node, accounts, sessions]}]} `
