@@ -10,6 +10,7 @@ Consider the process as a kind of recipe. For each step you can enable none ("op
 * **mod_mam_muc** + **mod_mam_muc_odbc_arch** - Enables support for groupchats archive.
 
 If you haven't chosen any of the above, skip the next part.
+
 **Options:**
 * **mod_mam_odbc_arch**
   * `pm` (mandatory when `mod_mam` enabled) - Enable archiving user-to-user messages
@@ -20,12 +21,14 @@ If you haven't chosen any of the above, skip the next part.
 
 ##### Step 2 (mandatory)
 * **mod_mam_odbc_user** - Maps archive ID to integer.
+
 **Options**
 * `pm` - Mandatory when `mod_mam` enabled.
 * `muc` - Mandatory when `mod_mam_muc` enabled.
 
 ##### Step 3 (optional, recommended)
 * **mod_mam_cache_user** - Enables Archive ID -> integer mappings cache.
+
 **Options**
 * `pm` - Optional, enables cache for user-to-user messaging, works only with `mod_mam` enabled.
 * `muc` - Optional, enables cache for group chat messaging, works only with `mod_mam_muc` enabled.
