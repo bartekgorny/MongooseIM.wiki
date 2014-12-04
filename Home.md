@@ -12,14 +12,10 @@ Have a look around. We're currently working intensively on improving MongooseIM 
 - Configuration
   * [[Basic configuration]]
   * [[Advanced configuration]]
-    * [[Everything about LDAP]]
     * [[Listener modules]]
     * [Extension modules](wiki/Modules)
     * [[HTTP authentication module]]
 
-- [[Security]]
-
-- [[Debugging]]
 
 - Clustering
   - [[Cluster configuration and node management]]
