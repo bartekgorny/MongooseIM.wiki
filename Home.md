@@ -15,7 +15,7 @@ Have a look around. We're currently working intensively on improving MongooseIM 
     * [[Listener modules]]
     * [Extension modules](wiki/Modules)
     * [[HTTP authentication module]]
-
+  * [[Reloading configuration on a running system]]
 
 - Clustering
   - [[Cluster configuration and node management]]
