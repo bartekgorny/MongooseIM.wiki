@@ -1,22 +1,13 @@
 MongooseIM provides a wide range of pluggable modules, that implement various XEPs (like `mod_muc`) and custom functionalities (e.g. `mod_metrics`).
 
 ## Module list
-
 Some of the modules feature `iqdisc` parameter. It defines the method of handling incoming disco IQ stanzas. Please refer to [[IQ handlers]] for more information. Valid values: `no_queue`, `one_queue`, `{queues, N}`, `parallel`. Default: `one_queue`.
 
 ### [[mod_admin_extra]]
-
 Significantly extends `mongooseimctl` script capabilities. 
 
-
-### mod_adhoc
-
-Implements [XEP-0050 (Ad-Hoc Commands)](http://xmpp.org/extensions/xep-0050.html). It is sometimes desirable to allow XMPP users execute various commands on the server side. 
-
-**Options:**
-
-* **iqdisc**
-* **report_commands_node** (boolean, default: `false`) - determines whether the Ad-Hoc Commands should be announced upon Service Discovery
+### [[mod_adhoc]]
+Implements [XEP-0050 (Ad-Hoc Commands)](http://xmpp.org/extensions/xep-0050.html). 
 
 ### mod_bosh
 
