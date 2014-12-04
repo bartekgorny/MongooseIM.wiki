@@ -1,6 +1,6 @@
 ### Module Description
 
-#### Discovering Support
+##### Discovering Support
 Server informs in disco query if carbons are active on server.
 
 ##### Enabling/disabling Carbons
