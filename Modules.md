@@ -9,6 +9,9 @@ Significantly extends `mongooseimctl` script capabilities.
 ### [[mod_adhoc]]
 Implements [XEP-0050 (Ad-Hoc Commands)](http://xmpp.org/extensions/xep-0050.html). 
 
+### [[mod_amp]]
+Implements a subset of [XEP-0079: Advanced Message Processing](http://xmpp.org/extensions/xep-0079.html) functionality.
+
 ### [[mod_bosh]]
 Allows users to connect to MongooseIM using BOSH (Bidirectional-streams Over Synchronous HTTP)
 
