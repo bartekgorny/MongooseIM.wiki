@@ -51,22 +51,11 @@ Roster support, specified in [RFC 6121](http://xmpp.org/rfcs/rfc6121.html). Incl
 ### [[mod_shared_roster_ldap]]
 This module, when enabled, will inject roster entries fetched from LDAP. 
 
-### mod_sic
-Implements [XEP-0279 (Server IP Check)](http://xmpp.org/extensions/xep-0279.html). It allows clients to ask the server, what is the client IP and port from the server's perspective.
+### [[mod_sic]]
+Implements [XEP-0279 (Server IP Check)](http://xmpp.org/extensions/xep-0279.html).
 
-**Options:**
-
-* **iqdisc**
-
-### mod_stream_management
-
-Enables [XEP-0198 (Stream Management)](http://xmpp.org/extensions/xep-0198.html) functionality. It is implemented mostly in `ejabberd_c2s`, this module is just a "starter".
-
-**Options:**
-
-* **buffer_max** (default: 100) - Buffer size for messages yet to be acknowledged.
-* **ack_freq** (default: 1) - Frequency of server-side acks, e.g. 1 means an ack after each stanza, 3 means an ack after each 3 stanzas.
-* **resume_timeout** (default: 600) - Timeout for the session resumption. Sessions will be removed after the specified number of seconds.
+### [[mod_stream_management]]
+Enables [XEP-0198 (Stream Management)](http://xmpp.org/extensions/xep-0198.html) functionality. 
 
 ### mod_vcard
 
