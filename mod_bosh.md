@@ -13,7 +13,8 @@ If you want to use BOSH, you must enable it both in the [`listen` section of `ej
 ### Example Configuration
 
 In the listener section:
-`{listen,
+```
+{listen,
  [
   { 5280, ejabberd_cowboy, [
       {num_acceptors, 10},
@@ -22,7 +23,8 @@ In the listener section:
           {"_", "/http-bind", mod_bosh}
       ]}
   ]}
-`
+```
+
 In the module section:
 `  {mod_bosh, []} `
 
