@@ -13,9 +13,8 @@ This module implements [XEP-0077 (In-Band Registration)](http://xmpp.org/extensi
 
 ### Example Configurations
 ``` 
-{mod_register, [{allow, "127.0.0.1"}]}
-``` Allow registrations from localhost.
-
+{mod_register, [{allow, "127.0.0.1"}]} %% Allow registrations from localhost.
 ```
-{mod_register, [{deny, "10.20.0.0/16"}]}
-``` - Deny registration from network 10.20.0.0 with mask 255.255.0.0.
+```
+{mod_register, [{deny, "10.20.0.0/16"}]} %%  Deny registration from network 10.20.0.0 with mask 255.255.0.0.
+```
