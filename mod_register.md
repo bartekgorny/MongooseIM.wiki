@@ -12,9 +12,13 @@ This module implements [XEP-0077 (In-Band Registration)](http://xmpp.org/extensi
 * **ip_access** (list of `{deny|allow, StringIP|StringSubnet, default: `[]`) - Access list for specified IPs or networks. Default value allows registration from every IP.
 
 ### Example Configurations
+
+Allow registrations from localhost:
 ``` 
-{mod_register, [{allow, "127.0.0.1"}]} %% Allow registrations from localhost.
+{mod_register, [{allow, "127.0.0.1"}]} 
 ```
+
+Deny registration from network 10.20.0.0 with mask 255.255.0.0.
 ```
-{mod_register, [{deny, "10.20.0.0/16"}]} %%  Deny registration from network 10.20.0.0 with mask 255.255.0.0.
+{mod_register, [{deny, "10.20.0.0/16"}]}
 ```
