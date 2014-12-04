@@ -1,7 +1,4 @@
-
-## mod_admin_extra
-
-Significantly extends `mongooseimctl` script capabilities. New functionalities appear as additional commands. For detailed description, just run `mongooseimctl` script with no parameters.
+This module significantly extends `mongooseimctl` script capabilities. New functionalities appear as additional commands. For detailed description, just run `mongooseimctl` script with no parameters.
 **Options:**
 
 * **submods** - List of function groups added by `mod_admin_extra`. Allowed elements:
