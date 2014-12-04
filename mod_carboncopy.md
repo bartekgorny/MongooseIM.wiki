@@ -32,7 +32,7 @@ Offline messages are delivered as it is. Since, only one resource can connect at
 A resource can retrieve archives of messages sent to a specific resource of a friend which will not contain any carbon message. It will only contain message directed towards that resource or message sent with bare jid when that resource was at highest priority.
 To retrieve all messages to a certain friend user from any resource, a request to `mod_mam` with bare jid of friend will retrieve all messages. There are no instances of copies of same messages being sent by `mod_mam`. This is because `mod_mam` does not archive carbon messages.
 
-## Testing with client
+#### Testing with client
 The module has been tested along with its behavior with `mod_offline` and `mod_mam` using a desktop client made in java using smack library. The standard smack library for carbons is able to unpack and read the carbon messages. Also, the standard library also supports check for carbon support by server using disco and sending enable and disable requests for carbon messages.
 A client needs to synchronize with `mod_offline` and `mod_mam`. Once a client is online and enables carbon, it will not receive all the messages. `mod_mam` does not capture any carbon messages so it does not send any duplicates during any archive request. Only the simple chat messages are archived and they can be accessed by using the bare jid of the friend for whom the archive is requested.
 For an Erlang-based test suite, please see [/esl/ejabberd_tests/blob/master/tests/carboncopy_SUITE.erl].
