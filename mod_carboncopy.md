@@ -6,7 +6,7 @@ Server informs in disco query if carbons are active on server.
 ##### Enabling/disabling Carbons
 Each client for a user can enable/disable carbons for itself by sending an iq message with a child element  respectively `<enable xmlns='urn:xmpp:carbons:2'/>` or `<disable xmlns='urn:xmpp:carbons:2'/>`
 
-###### Receiving Messages to bare jid
+##### Receiving Messages to bare jid
 Each message to bare jid is forked and sent to all carbon enabled resources of recipient apart from sending it to the highest priority resource. Sending multiple copies to same resource is avoided.
 
 ##### Receiving Messages to full jid
