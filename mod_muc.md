@@ -42,8 +42,8 @@ This module implements [XEP-0045 (Multi-User Chat)](http://xmpp.org/extensions/x
 
 
 ### Example Configuration
-
-```  {mod_muc, [
+```
+{mod_muc, [
              {host, "muc.example.com"},
              {access, muc},
              {access_create, muc_create}
