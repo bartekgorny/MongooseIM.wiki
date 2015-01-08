@@ -25,6 +25,8 @@ Before making a release some values in `rel/files/vm.args' have to be changed. W
 specifies how many ports (files, drivers, sockets etc) can be used by Erlang VM.
 Be cautious - it preallocates some structures inside the VM and will have impact on memory usage. We suggest 350000 for 100K users when using an ssl connection or 250000 in other cases.
 
+**Note: Make sure running mongooseim has -args_file parameter set to this file `rel/files/vm.args'. By default it is pointing to 'etc/vm.args'. You can view this by running 'mongooseim live' command. **
+ 
 To check how memory consumption changes depending on ERL_MAX_PORTS use the following command:
 `env ERL_MAX_PORTS=[given value] erl -noinput -eval 'io:format("~p~n",[erlang:memory(system)]).' -s erlang halt`
 
