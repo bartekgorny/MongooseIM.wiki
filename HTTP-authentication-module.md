@@ -42,8 +42,6 @@ All POST requests have the following URL-encoded string in the request body: `us
 
 If certain method does not need a password, the value of `pass` is **undefined**, so it shouldn't be used.
 
-If specific value is expected in response body, it MUST NOT be put in quotes!
-
 For the best integration, the return code range should not exceed the list below:
 
 * 500 - internal server error
@@ -65,8 +63,8 @@ Some requests consider multiple return codes a "success". It is up to the server
 * **Method:** GET
 * **Type:** mandatory when SCRAM is not used
 * **Return values:**
-  * 200, "true" or "false" in body
-  * anything else - will be treated as "false"
+  * 200, `true` or `false` in body
+  * anything else - will be treated as `false`
 * **Description:** Must respond if the password is valid for user.
 
 ### `get_password`
@@ -83,8 +81,8 @@ Some requests consider multiple return codes a "success". It is up to the server
 * **Method:** GET
 * **Type:** mandatory
 * **Return values:**
-  * 200, "true" or "false" in body
-  * anything else - will be treated as "false"
+  * 200, `true` or `false` in body
+  * anything else - will be treated as `false`
 * **Description:** Must return the information whether the user exists in DB.
 
 ### `set_password`
@@ -93,7 +91,7 @@ Some requests consider multiple return codes a "success". It is up to the server
 * **Type:** mandatory when `mod_register` is enabled
 * **Return values:**
   * 200 or 201 or 204 - success
-  * anything else - will be treated as "false"
+  * anything else - will be treated as `false`
 * **Description:** Must set user's password in the internal database to a provided value. The value should not be transformed (except for URL-decoding) before writing into DB.
 
 ### `remove_user`
@@ -104,7 +102,7 @@ Some requests consider multiple return codes a "success". It is up to the server
   * 200 or 201 or 204 - success
   * 404 - user does not exist
   * 403 - not allowed for some reason
-  * 40X - will be treated as "bad request"
+  * 40X - will be treated as `bad request`
 * **Description:** Removes a user account.
 
 ### `remove_user_validate`
@@ -115,7 +113,7 @@ Some requests consider multiple return codes a "success". It is up to the server
   * 200 or 201 or 204 - success
   * 404 - user does not exist
   * 403 - invalid user password or not allowed for other reason
-  * 40X - will be treated as "bad request"
+  * 40X - will be treated as `bad request`
 * **Description:** Removes a user account only if provided password is valid.
 
 ### `register`
