@@ -8,8 +8,11 @@ _Client:_
 ```xml
 <iq type='get'>
   <query xmlns='urn:xmpp:mam:tmp'>
+    <set xmlns='http//jabber.org/protocol/rsm'>
       <before/>
+      <simple />
       <max>50</max>
+   </set>
   </query>
 </iq>
 ```
