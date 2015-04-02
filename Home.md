@@ -1,6 +1,10 @@
-Have a look around. We're currently working intensively on improving MongooseIM documentation. The sections below will help you get started with the installation, deployment and development of our scalable XMPP solution.
+## Important notice - documentation moved to the repo
 
-## Contents
+The whole documentation was moved from github's wiki to the main repository with source code. This was done in order to keep the documentation more up-to-date. We also use [readthedoc.org](http://mongooseim.readthedocs.org/en/latest/) to host documentation for various versions of MongooseIM starting from 1.5.1. You can also go to the [doc directory](https://github.com/esl/MongooseIM/tree/master/doc) on our repo.
+
+Below content will remain here but will no longer be updated.
+
+### Contents
 
 - [Get to know MongooseIM](wiki/Get-to-know-MongooseIM) contains the overview of our application, its architecture and deployment strategies.
 
