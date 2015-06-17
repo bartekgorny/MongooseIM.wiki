@@ -1,8 +1,8 @@
 ## Important notice - documentation moved to the repo
 
-The whole documentation was moved from github's wiki to the main repository with source code. This was done in order to keep the documentation more up-to-date. We also use [readthedoc.org](http://mongooseim.readthedocs.org/en/latest/) to host documentation for various versions of MongooseIM starting from 1.5.1. You can also go to the [doc directory](https://github.com/esl/MongooseIM/tree/master/doc) on our repo.
+The whole documentation was moved from github's wiki to the main repository with source code. This was done in order to keep the documentation more up-to-date. We also use [readthedocs.org](http://mongooseim.readthedocs.org/en/latest/) to host documentation for versions of MongooseIM starting from 1.5.1. You can also go to the [doc directory](https://github.com/esl/MongooseIM/tree/master/doc) in our repo.
 
-Below content will remain here but will no longer be updated.
+**Content below will remain here but will no longer be updated.**
 
 ### Contents
 
