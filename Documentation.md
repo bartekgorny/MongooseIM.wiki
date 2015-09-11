@@ -1,1 +1,0 @@
-Documentation is now split into several wiki pages. Please use TOC in [[Home]].
